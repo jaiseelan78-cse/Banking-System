@@ -1,0 +1,74 @@
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+        self.history = []
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+            self.history.append(f"Deposited: ₹{amount}")
+            print(f"✅ ₹{amount} deposited successfully.")
+        else:
+            print("❌ Deposit amount must be positive.")
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            print("❌ Insufficient balance.")
+        elif amount <= 0:
+            print("❌ Withdrawal amount must be positive.")
+        else:
+            self.balance -= amount
+            self.history.append(f"Withdrew: ₹{amount}")
+            print(f"✅ ₹{amount} withdrawn successfully.")
+
+    def check_balance(self):
+        print(f"💰 Current Balance: ₹{self.balance}")
+
+    def show_history(self):
+        print("\n📜 Transaction History:")
+        if not self.history:
+            print("No transactions yet.")
+        else:
+            for t in self.history:
+                print("-", t)
+
+
+# ---- Simple Menu-driven Program ----
+def main():
+    account = BankAccount("Customer")
+
+    while True:
+        print("\n--- Banking System Menu ---")
+        print("1. Deposit")
+        print("2. Withdraw")
+        print("3. Check Balance")
+        print("4. Transaction History")
+        print("5. Exit")
+
+        choice = input("Enter your choice (1-5): ")
+
+        if choice == "1":
+            amt = float(input("Enter amount to deposit: ₹"))
+            account.deposit(amt)
+
+        elif choice == "2":
+            amt = float(input("Enter amount to withdraw: ₹"))
+            account.withdraw(amt)
+
+        elif choice == "3":
+            account.check_balance()
+
+        elif choice == "4":
+            account.show_history()
+
+        elif choice == "5":
+            print("👋 Thank you for using our banking system!")
+            break
+
+        else:
+            print("❌ Invalid choice. Please try again.")
+
+
+if __name__ == "__main__":
+    main()
